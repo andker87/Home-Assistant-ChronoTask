@@ -91,7 +91,7 @@ ChronoTask provides:
 - 📅 **Weekly planner** with configurable time slots
 - 🧩 **Recurring rules** with optional start / end
 - 🗓 **Multi-slot rules** — one rule, one action, covering multiple days/times at once: pick several days for the same times (with Mon–Fri / Weekend / All shortcuts) and duplicate a slot in one tap
-- 🎛 **Any Home Assistant action, with all its parameters** — every action is available (not only the ones of the chosen entity's domain), and its fields are built like in *Developer tools → Actions*: proper inputs for numbers, choices, yes/no, colours and JSON, only the fields the entity supports, required fields checked, names translated
+- 🎛 **Any Home Assistant action, with all its parameters** — the menu shows the actions of the chosen entity's domain, and *Other actions…* opens every Home Assistant action (e.g. `notify.*` for an Alexa announcement); the fields are built like in *Developer tools → Actions*: proper inputs for numbers, choices, yes/no, colours and JSON, only the fields the entity supports, required fields checked, names translated
 - 🌙 **Overnight and multi-day slots** — e.g. Monday 22:00 → 06:00, or Monday 09:00 → Thursday 09:00, drawn across every day they cover
 - 🔲 **Lane layout** — overlapping rules are shown side by side instead of stacking
 - ⏸ **Hold / resume / resync** — pause single entities (manual override, open window, away) and let the schedule take over again when the pause ends, with the current expected state exposed for automations
@@ -102,7 +102,7 @@ ChronoTask provides:
 - ✅ **Single or bulk enable / disable**
 - 🔄 **Real-time UI updates** (always in sync with state)
 - 🖥 **Weekly Card** with calendar-style layout
-- 🗂 **Tag Manager Card** for bulk operations
+- 🗂 **Rules card** — all rules grouped by tag (or only some tags or rules), enable/disable groups, tap to edit
 - 📱 **Mobile-friendly UI** (scrolling, adaptive layout, readable)
 - 🌍 **Multi-language UI** — Italian, English, French, German, Spanish, Chinese (auto-detected from Home Assistant, English fallback)
 
@@ -136,10 +136,31 @@ ChronoTask is not just a card, but a small ecosystem:
 - Invalid rules in a file are skipped and reported; a rule whose id already exists is never overwritten (it gets a new id)
 - Also available as services, see below
 
-### 🏷 Tag Manager Card
-- Bulk rule management via tags
+### 🏷 Rules Card
+- All the planner's rules at a glance, **grouped by tag** (a rule with several tags appears in each of its groups), plus a *No tag* group
+- Optional filters: only some tags (`tags: [heating, lights]`) and/or single rules (`rules: [...]`), chosen from menus in the card editor
+- Enable / disable a whole group with one click, or a single rule with its switch
 - Tap a rule to open it in the same edit dialog as the weekly card (the weekly card doesn't need to be on the same view)
-- Enable / disable entire groups with one click
+- Cards created before with a single `tag:` keep working and look the same (`type: custom:chronotask-tag-manager`)
+
+#### Several actions at once, with delays?
+Each rule runs **one** start action and **one** end action. For a sequence (several actions, delays, conditions) use a Home Assistant **script** as the action: ChronoTask shows the script's fields as parameters, so one script can serve many rules.
+
+```yaml
+script:
+  morning_heating:
+    fields:
+      room: {selector: {entity: {domain: climate}}}
+      temperature: {selector: {number: {min: 5, max: 30, step: 0.5}}}
+    sequence:
+      - action: climate.set_hvac_mode
+        target: {entity_id: "{{ room }}"}
+        data: {hvac_mode: heat}
+      - delay: "00:00:30"
+      - action: climate.set_temperature
+        target: {entity_id: "{{ room }}"}
+        data: {temperature: "{{ temperature }}"}
+```
 
 ---
 

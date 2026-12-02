@@ -33,7 +33,7 @@ const CT_STRINGS={
     defaultTitle:'Programmazione settimanale (ricorrente)',
     enable:'Abilita', disable:'Disabilita',
     addRule:'+ Aggiungi regola', addSlot:'+ Aggiungi fascia',
-    slotDays:'Giorni', presetWeekdays:'Lun–Ven', presetWeekend:'Weekend', presetAll:'Tutti', duplicateSlot:'Duplica', endNextDay:'Giorno dopo', endPlusDays:(n)=>`+${n} giorni`, errSlotNoDays:'Ogni fascia deve avere almeno un giorno selezionato.', errRequiredFields:(l)=>`Campi obbligatori mancanti: ${l}`, errInvalidJson:(l)=>`JSON non valido nel campo: ${l}`, moreOptions:'Altre opzioni', boolYes:'Sì', boolNo:'No', notSet:'— non impostato —', jsonHint:'Formato JSON, es. {"type": "announce"}', durationHint:'Formato HH:MM:SS',
+    slotDays:'Giorni', presetWeekdays:'Lun–Ven', presetWeekend:'Weekend', presetAll:'Tutti', duplicateSlot:'Duplica', otherActions:'Altre azioni…', onlyDomainActions:(d)=>`← Solo azioni di ${d}`, endNextDay:'Giorno dopo', endPlusDays:(n)=>`+${n} giorni`, errSlotNoDays:'Ogni fascia deve avere almeno un giorno selezionato.', errRequiredFields:(l)=>`Campi obbligatori mancanti: ${l}`, errInvalidJson:(l)=>`JSON non valido nel campo: ${l}`, moreOptions:'Altre opzioni', boolYes:'Sì', boolNo:'No', notSet:'— non impostato —', jsonHint:'Formato JSON, es. {"type": "announce"}', durationHint:'Formato HH:MM:SS',
     confirmDisableAll:(n)=>`Disabilitare tutte le ${n} regole attive di questo planner?`,
     dialogNotAvailable:'Dialog avanzato non disponibile: aggiorna Home Assistant.',
     editRule:'Modifica regola', newRuleDup:'Nuova regola (duplica)', newRule:'Nuova regola',
@@ -70,7 +70,7 @@ const CT_STRINGS={
     defaultTitle:'Weekly schedule (recurring)',
     enable:'Enable', disable:'Disable',
     addRule:'+ Add rule', addSlot:'+ Add slot',
-    slotDays:'Days', presetWeekdays:'Mon–Fri', presetWeekend:'Weekend', presetAll:'All', duplicateSlot:'Duplicate', endNextDay:'Next day', endPlusDays:(n)=>`+${n} days`, errSlotNoDays:'Every slot needs at least one day selected.', errRequiredFields:(l)=>`Missing required fields: ${l}`, errInvalidJson:(l)=>`Invalid JSON in field: ${l}`, moreOptions:'More options', boolYes:'Yes', boolNo:'No', notSet:'— not set —', jsonHint:'JSON format, e.g. {"type": "announce"}', durationHint:'Format HH:MM:SS',
+    slotDays:'Days', presetWeekdays:'Mon–Fri', presetWeekend:'Weekend', presetAll:'All', duplicateSlot:'Duplicate', otherActions:'Other actions…', onlyDomainActions:(d)=>`← Only ${d} actions`, endNextDay:'Next day', endPlusDays:(n)=>`+${n} days`, errSlotNoDays:'Every slot needs at least one day selected.', errRequiredFields:(l)=>`Missing required fields: ${l}`, errInvalidJson:(l)=>`Invalid JSON in field: ${l}`, moreOptions:'More options', boolYes:'Yes', boolNo:'No', notSet:'— not set —', jsonHint:'JSON format, e.g. {"type": "announce"}', durationHint:'Format HH:MM:SS',
     confirmDisableAll:(n)=>`Disable all ${n} active rules in this planner?`,
     dialogNotAvailable:'Advanced dialog not available: please update Home Assistant.',
     editRule:'Edit rule', newRuleDup:'New rule (duplicate)', newRule:'New rule',
@@ -107,7 +107,7 @@ const CT_STRINGS={
     defaultTitle:'Planning hebdomadaire (récurrent)',
     enable:'Activer', disable:'Désactiver',
     addRule:'+ Ajouter une règle', addSlot:'+ Ajouter un créneau',
-    slotDays:'Jours', presetWeekdays:'Lun–Ven', presetWeekend:'Week-end', presetAll:'Tous', duplicateSlot:'Dupliquer', endNextDay:'Jour suivant', endPlusDays:(n)=>`+${n} jours`, errSlotNoDays:'Chaque créneau doit avoir au moins un jour sélectionné.', errRequiredFields:(l)=>`Champs obligatoires manquants : ${l}`, errInvalidJson:(l)=>`JSON non valide dans le champ : ${l}`, moreOptions:'Plus d\'options', boolYes:'Oui', boolNo:'Non', notSet:'— non défini —', jsonHint:'Format JSON, ex. {"type": "announce"}', durationHint:'Format HH:MM:SS',
+    slotDays:'Jours', presetWeekdays:'Lun–Ven', presetWeekend:'Week-end', presetAll:'Tous', duplicateSlot:'Dupliquer', otherActions:'Autres actions…', onlyDomainActions:(d)=>`← Seulement les actions ${d}`, endNextDay:'Jour suivant', endPlusDays:(n)=>`+${n} jours`, errSlotNoDays:'Chaque créneau doit avoir au moins un jour sélectionné.', errRequiredFields:(l)=>`Champs obligatoires manquants : ${l}`, errInvalidJson:(l)=>`JSON non valide dans le champ : ${l}`, moreOptions:'Plus d\'options', boolYes:'Oui', boolNo:'Non', notSet:'— non défini —', jsonHint:'Format JSON, ex. {"type": "announce"}', durationHint:'Format HH:MM:SS',
     confirmDisableAll:(n)=>`Désactiver les ${n} règles actives de ce planificateur ?`,
     dialogNotAvailable:'Boîte de dialogue avancée non disponible : veuillez mettre à jour Home Assistant.',
     editRule:'Modifier la règle', newRuleDup:'Nouvelle règle (dupliquée)', newRule:'Nouvelle règle',
@@ -144,7 +144,7 @@ const CT_STRINGS={
     defaultTitle:'Wochenplan (wiederkehrend)',
     enable:'Aktivieren', disable:'Deaktivieren',
     addRule:'+ Regel hinzufügen', addSlot:'+ Zeitfenster hinzufügen',
-    slotDays:'Tage', presetWeekdays:'Mo–Fr', presetWeekend:'Wochenende', presetAll:'Alle', duplicateSlot:'Duplizieren', endNextDay:'Folgetag', endPlusDays:(n)=>`+${n} Tage`, errSlotNoDays:'Jedes Zeitfenster braucht mindestens einen ausgewählten Tag.', errRequiredFields:(l)=>`Fehlende Pflichtfelder: ${l}`, errInvalidJson:(l)=>`Ungültiges JSON im Feld: ${l}`, moreOptions:'Weitere Optionen', boolYes:'Ja', boolNo:'Nein', notSet:'— nicht gesetzt —', jsonHint:'JSON-Format, z. B. {"type": "announce"}', durationHint:'Format HH:MM:SS',
+    slotDays:'Tage', presetWeekdays:'Mo–Fr', presetWeekend:'Wochenende', presetAll:'Alle', duplicateSlot:'Duplizieren', otherActions:'Weitere Aktionen…', onlyDomainActions:(d)=>`← Nur ${d}-Aktionen`, endNextDay:'Folgetag', endPlusDays:(n)=>`+${n} Tage`, errSlotNoDays:'Jedes Zeitfenster braucht mindestens einen ausgewählten Tag.', errRequiredFields:(l)=>`Fehlende Pflichtfelder: ${l}`, errInvalidJson:(l)=>`Ungültiges JSON im Feld: ${l}`, moreOptions:'Weitere Optionen', boolYes:'Ja', boolNo:'Nein', notSet:'— nicht gesetzt —', jsonHint:'JSON-Format, z. B. {"type": "announce"}', durationHint:'Format HH:MM:SS',
     confirmDisableAll:(n)=>`Alle ${n} aktiven Regeln dieses Planers deaktivieren?`,
     dialogNotAvailable:'Erweiterter Dialog nicht verfügbar: Bitte Home Assistant aktualisieren.',
     editRule:'Regel bearbeiten', newRuleDup:'Neue Regel (Duplikat)', newRule:'Neue Regel',
@@ -181,7 +181,7 @@ const CT_STRINGS={
     defaultTitle:'Planificación semanal (recurrente)',
     enable:'Activar', disable:'Desactivar',
     addRule:'+ Añadir regla', addSlot:'+ Añadir franja',
-    slotDays:'Días', presetWeekdays:'Lun–Vie', presetWeekend:'Fin de semana', presetAll:'Todos', duplicateSlot:'Duplicar', endNextDay:'Día siguiente', endPlusDays:(n)=>`+${n} días`, errSlotNoDays:'Cada franja necesita al menos un día seleccionado.', errRequiredFields:(l)=>`Faltan campos obligatorios: ${l}`, errInvalidJson:(l)=>`JSON no válido en el campo: ${l}`, moreOptions:'Más opciones', boolYes:'Sí', boolNo:'No', notSet:'— sin definir —', jsonHint:'Formato JSON, p. ej. {"type": "announce"}', durationHint:'Formato HH:MM:SS',
+    slotDays:'Días', presetWeekdays:'Lun–Vie', presetWeekend:'Fin de semana', presetAll:'Todos', duplicateSlot:'Duplicar', otherActions:'Otras acciones…', onlyDomainActions:(d)=>`← Solo acciones de ${d}`, endNextDay:'Día siguiente', endPlusDays:(n)=>`+${n} días`, errSlotNoDays:'Cada franja necesita al menos un día seleccionado.', errRequiredFields:(l)=>`Faltan campos obligatorios: ${l}`, errInvalidJson:(l)=>`JSON no válido en el campo: ${l}`, moreOptions:'Más opciones', boolYes:'Sí', boolNo:'No', notSet:'— sin definir —', jsonHint:'Formato JSON, p. ej. {"type": "announce"}', durationHint:'Formato HH:MM:SS',
     confirmDisableAll:(n)=>`¿Desactivar las ${n} reglas activas de este planificador?`,
     dialogNotAvailable:'Diálogo avanzado no disponible: actualiza Home Assistant.',
     editRule:'Editar regla', newRuleDup:'Nueva regla (duplicada)', newRule:'Nueva regla',
@@ -218,7 +218,7 @@ const CT_STRINGS={
     defaultTitle:'每周计划（循环）',
     enable:'启用', disable:'禁用',
     addRule:'+ 添加规则', addSlot:'+ 添加时段',
-    slotDays:'星期', presetWeekdays:'周一至周五', presetWeekend:'周末', presetAll:'全部', duplicateSlot:'复制', endNextDay:'次日', endPlusDays:(n)=>`+${n} 天`, errSlotNoDays:'每个时段至少需要选择一天。', errRequiredFields:(l)=>`缺少必填字段：${l}`, errInvalidJson:(l)=>`字段中的 JSON 无效：${l}`, moreOptions:'更多选项', boolYes:'是', boolNo:'否', notSet:'— 未设置 —', jsonHint:'JSON 格式，例如 {"type": "announce"}', durationHint:'格式 HH:MM:SS',
+    slotDays:'星期', presetWeekdays:'周一至周五', presetWeekend:'周末', presetAll:'全部', duplicateSlot:'复制', otherActions:'其他操作…', onlyDomainActions:(d)=>`← 仅 ${d} 操作`, endNextDay:'次日', endPlusDays:(n)=>`+${n} 天`, errSlotNoDays:'每个时段至少需要选择一天。', errRequiredFields:(l)=>`缺少必填字段：${l}`, errInvalidJson:(l)=>`字段中的 JSON 无效：${l}`, moreOptions:'更多选项', boolYes:'是', boolNo:'否', notSet:'— 未设置 —', jsonHint:'JSON 格式，例如 {"type": "announce"}', durationHint:'格式 HH:MM:SS',
     confirmDisableAll:(n)=>`确定要禁用此计划器中所有 ${n} 条已启用的规则吗？`,
     dialogNotAvailable:'高级对话框不可用：请更新 Home Assistant。',
     editRule:'编辑规则', newRuleDup:'新规则（复制）', newRule:'新规则',
@@ -1426,19 +1426,38 @@ if (prefill && !existing) {
     // L'entità della regola va nei dati solo se l'azione la accetta (target o
     // campo entity_id); se HA non descrive l'azione si mantiene il vecchio comportamento.
     const _serviceTakesEntity=(full)=>{ const meta=_svcMeta(full); if(!meta) return true; return !!(meta.target || meta.fields?.entity_id); };
+    // Menu delle azioni: solo quelle del dominio dell'entità, con "Altre
+    // azioni…" in fondo per aprire l'elenco completo (es. notify.* per un
+    // annuncio su un Echo). L'elenco è completo anche senza entità o quando
+    // l'azione salvata è di un altro dominio, così resta visibile.
+    const ACT_MORE='__ct_more__', ACT_LESS='__ct_less__';
     const _populateServiceSelect=(selectEl,domain,preselected)=>{
       if(!selectEl) return; selectEl.innerHTML='';
-      const placeholder=document.createElement('option'); placeholder.value=''; placeholder.textContent=this._t('selectService'); selectEl.appendChild(placeholder);
       const all=this._hass?.services||{};
-      const domains=Object.keys(all).sort((a,b)=> (a===domain?-1:b===domain?1:a.localeCompare(b)));
+      const inDomain=(full)=> !!domain && String(full||'').startsWith(domain+'.');
+      const showAll = !domain || selectEl.dataset.all==='1' || (!!preselected && !inDomain(preselected));
+      selectEl.dataset.all = showAll ? '1' : '';
+      const placeholder=document.createElement('option'); placeholder.value=''; placeholder.textContent=this._t('selectService'); selectEl.appendChild(placeholder);
       const known=new Set();
-      for(const d of domains){
-        const names=Object.keys(all[d]||{}).sort(); if(!names.length) continue;
-        const group=document.createElement('optgroup'); group.label=d;
-        for(const n of names){ const full=`${d}.${n}`; known.add(full); const o=document.createElement('option'); o.value=full; o.textContent=full; group.appendChild(o); }
-        selectEl.appendChild(group);
+      const addOption=(parent,full)=>{ known.add(full); const o=document.createElement('option'); o.value=full; o.textContent=full; parent.appendChild(o); };
+      if(showAll){
+        const domains=Object.keys(all).sort((a,b)=> (a===domain?-1:b===domain?1:a.localeCompare(b)));
+        for(const d of domains){
+          const names=Object.keys(all[d]||{}).sort(); if(!names.length) continue;
+          const group=document.createElement('optgroup'); group.label=d;
+          for(const n of names) addOption(group,`${d}.${n}`);
+          selectEl.appendChild(group);
+        }
+      } else {
+        for(const n of Object.keys(all[domain]||{}).sort()) addOption(selectEl,`${domain}.${n}`);
       }
       if(preselected && !known.has(preselected)){ const extra=document.createElement('option'); extra.value=preselected; extra.textContent=this._t('notInDomain',preselected); selectEl.appendChild(extra); }
+      if(domain){
+        const toggle=document.createElement('option');
+        toggle.value = showAll ? ACT_LESS : ACT_MORE;
+        toggle.textContent = showAll ? this._t('onlyDomainActions',domain) : this._t('otherActions');
+        selectEl.appendChild(toggle);
+      }
       selectEl.value=preselected||'';
     };
     const _trCache=new Map();
@@ -1632,8 +1651,18 @@ if (prefill && !existing) {
 
     const refreshServiceSelects=(opts={preserveSelection:false})=>{
       const domain=_getDomain(getEntityId());
-      const selStart=opts.preserveSelection?(f_service_sel.value||preSelStart):preSelStart;
-      const selEnd=opts.preserveSelection?(f_service_sel_end.value||preSelEnd):preSelEnd;
+      // Entità cambiata: l'azione scelta resta solo se è del nuovo dominio o se
+      // era stata presa apposta da "Altre azioni…"; altrimenti si riparte dal
+      // menu del nuovo dominio.
+      const keep=(sel)=>{
+        const v=sel.value;
+        if(!v||v===ACT_MORE||v===ACT_LESS){ sel.dataset.all=''; return ''; }
+        if(domain && v.startsWith(domain+'.')){ sel.dataset.all=''; return v; }
+        if(sel.dataset.all==='1') return v;
+        return '';
+      };
+      const selStart=opts.preserveSelection?keep(f_service_sel):preSelStart;
+      const selEnd=opts.preserveSelection?keep(f_service_sel_end):preSelEnd;
       _populateServiceSelect(f_service_sel,domain,selStart);
       _populateServiceSelect(f_service_sel_end,domain,selEnd);
       const eid=getEntityId();
@@ -1643,8 +1672,18 @@ if (prefill && !existing) {
 
     try{ refreshServiceSelects(); }catch(err){ console.error(this._t('errActionSelectorInit'),err); }
     { const onEntityChange=()=>refreshServiceSelects({preserveSelection:true}); row_entity.addEventListener('change',onEntityChange); }
-    f_service_sel.addEventListener('change',()=>{ const eid=getEntityId(); _renderServiceFields(svc_fields,f_service_sel.value,eid,{}); });
-    f_service_sel_end.addEventListener('change',()=>{ const eid=getEntityId(); _renderServiceFields(svc_fields_end,f_service_sel_end.value,eid,{}); });
+    const onServiceSelect=(selectEl,fields)=>{
+      const v=selectEl.value; const eid=getEntityId();
+      if(v===ACT_MORE||v===ACT_LESS){
+        selectEl.dataset.all = (v===ACT_MORE) ? '1' : '';
+        _populateServiceSelect(selectEl,_getDomain(eid),'');
+        _renderServiceFields(fields,'',eid,{});
+        return;
+      }
+      _renderServiceFields(fields,v,eid,{});
+    };
+    f_service_sel.addEventListener('change',()=>onServiceSelect(f_service_sel,svc_fields));
+    f_service_sel_end.addEventListener('change',()=>onServiceSelect(f_service_sel_end,svc_fields_end));
 
     const getPlannerId=()=> this._getPlannerId();
 

@@ -12,13 +12,12 @@ try {
 
 
 // ---------------------------------------------------------------------------
-// i18n: stesso meccanismo di chronotask-weekly-card.js (dizionario duplicato
-// qui apposta: i due file sono indipendenti, nessun modulo condiviso, per non
-// aggiungere una terza risorsa Lovelace da registrare).
+// i18n: ogni card ha i propri testi; scelta della lingua e ripiego
+// sull'inglese vengono dal modulo comune (chronotask-common.js).
 // ---------------------------------------------------------------------------
 const CT_STRINGS={
   it:{
-    defaultTitle:'ChronoTask — Tag Manager',
+    defaultTitle:'ChronoTask — Regole',
     enable:'Abilita', disable:'Disabilita',
     confirmDisableTag:(n,tag)=>`Disabilitare le ${n} regole con tag #${tag}?`,
     servicesUnavailable:'Servizi ChronoTask non disponibili. Riavvia Home Assistant e ricarica la pagina.',
@@ -27,12 +26,13 @@ const CT_STRINGS={
     configureRulesEntity:'(configura rules_entity)',
     entityNotFound:'Entità rules_entity non trovata.',
     noRulesForTag:'Nessuna regola con questo tag.',
+    untagged:'Senza tag', selectedRules:'Regole selezionate', noRules:'Nessuna regola.', confirmDisableRules:(n)=>`Disabilitare ${n} regole?`, tagsPick:'Tag da mostrare (vuoto = tutte le regole)', rulesPick:'Singole regole da mostrare', cardName:'ChronoTask Regole', cardDescription:'Tutte le regole, o solo alcuni tag o regole: attiva, disattiva e modifica',
     customSuffix:' (personalizzato)',
     upgradeForEditor:"Aggiorna Home Assistant per usare l'editor avanzato.",
     title:'Titolo', rulesEntityPlanner:'Entità regole (planner)', tag:'Tag',
   },
   en:{
-    defaultTitle:'ChronoTask — Tag Manager',
+    defaultTitle:'ChronoTask — Rules',
     enable:'Enable', disable:'Disable',
     confirmDisableTag:(n,tag)=>`Disable the ${n} rules tagged #${tag}?`,
     servicesUnavailable:'ChronoTask services not available. Restart Home Assistant and reload the page.',
@@ -41,12 +41,13 @@ const CT_STRINGS={
     configureRulesEntity:'(configure rules_entity)',
     entityNotFound:'rules_entity entity not found.',
     noRulesForTag:'No rules with this tag.',
+    untagged:'No tag', selectedRules:'Selected rules', noRules:'No rules.', confirmDisableRules:(n)=>`Disable ${n} rules?`, tagsPick:'Tags to show (empty = all rules)', rulesPick:'Single rules to show', cardName:'ChronoTask Rules', cardDescription:'All rules, or only some tags or rules: enable, disable and edit',
     customSuffix:' (custom)',
     upgradeForEditor:'Update Home Assistant to use the advanced editor.',
     title:'Title', rulesEntityPlanner:'Rules entity (planner)', tag:'Tag',
   },
   fr:{
-    defaultTitle:'ChronoTask — Gestionnaire de tags',
+    defaultTitle:'ChronoTask — Règles',
     enable:'Activer', disable:'Désactiver',
     confirmDisableTag:(n,tag)=>`Désactiver les ${n} règles avec le tag #${tag} ?`,
     servicesUnavailable:'Services ChronoTask non disponibles. Redémarrez Home Assistant et rechargez la page.',
@@ -55,12 +56,13 @@ const CT_STRINGS={
     configureRulesEntity:'(configurer rules_entity)',
     entityNotFound:'Entité rules_entity introuvable.',
     noRulesForTag:'Aucune règle avec ce tag.',
+    untagged:'Sans tag', selectedRules:'Règles sélectionnées', noRules:'Aucune règle.', confirmDisableRules:(n)=>`Désactiver ${n} règles ?`, tagsPick:'Tags à afficher (vide = toutes les règles)', rulesPick:'Règles à afficher', cardName:'ChronoTask Règles', cardDescription:'Toutes les règles, ou seulement certains tags ou règles : activer, désactiver et modifier',
     customSuffix:' (personnalisé)',
     upgradeForEditor:"Mettez à jour Home Assistant pour utiliser l'éditeur avancé.",
     title:'Titre', rulesEntityPlanner:'Entité de règles (planificateur)', tag:'Tag',
   },
   de:{
-    defaultTitle:'ChronoTask — Tag-Manager',
+    defaultTitle:'ChronoTask — Regeln',
     enable:'Aktivieren', disable:'Deaktivieren',
     confirmDisableTag:(n,tag)=>`Die ${n} Regeln mit Tag #${tag} deaktivieren?`,
     servicesUnavailable:'ChronoTask-Dienste nicht verfügbar. Home Assistant neu starten und Seite neu laden.',
@@ -69,12 +71,13 @@ const CT_STRINGS={
     configureRulesEntity:'(rules_entity konfigurieren)',
     entityNotFound:'rules_entity-Entität nicht gefunden.',
     noRulesForTag:'Keine Regeln mit diesem Tag.',
+    untagged:'Ohne Tag', selectedRules:'Ausgewählte Regeln', noRules:'Keine Regeln.', confirmDisableRules:(n)=>`${n} Regeln deaktivieren?`, tagsPick:'Anzuzeigende Tags (leer = alle Regeln)', rulesPick:'Einzelne anzuzeigende Regeln', cardName:'ChronoTask Regeln', cardDescription:'Alle Regeln oder nur bestimmte Tags oder Regeln: aktivieren, deaktivieren und bearbeiten',
     customSuffix:' (benutzerdefiniert)',
     upgradeForEditor:'Home Assistant aktualisieren, um den erweiterten Editor zu nutzen.',
     title:'Titel', rulesEntityPlanner:'Regel-Entität (Planer)', tag:'Tag',
   },
   es:{
-    defaultTitle:'ChronoTask — Gestor de etiquetas',
+    defaultTitle:'ChronoTask — Reglas',
     enable:'Activar', disable:'Desactivar',
     confirmDisableTag:(n,tag)=>`¿Desactivar las ${n} reglas con la etiqueta #${tag}?`,
     servicesUnavailable:'Servicios de ChronoTask no disponibles. Reinicia Home Assistant y recarga la página.',
@@ -83,12 +86,13 @@ const CT_STRINGS={
     configureRulesEntity:'(configura rules_entity)',
     entityNotFound:'No se encontró la entidad rules_entity.',
     noRulesForTag:'No hay reglas con esta etiqueta.',
+    untagged:'Sin etiqueta', selectedRules:'Reglas seleccionadas', noRules:'No hay reglas.', confirmDisableRules:(n)=>`¿Desactivar ${n} reglas?`, tagsPick:'Etiquetas a mostrar (vacío = todas las reglas)', rulesPick:'Reglas concretas a mostrar', cardName:'ChronoTask Reglas', cardDescription:'Todas las reglas, o solo algunas etiquetas o reglas: activar, desactivar y editar',
     customSuffix:' (personalizado)',
     upgradeForEditor:'Actualiza Home Assistant para usar el editor avanzado.',
     title:'Título', rulesEntityPlanner:'Entidad de reglas (planificador)', tag:'Etiqueta',
   },
   zh:{
-    defaultTitle:'ChronoTask — 标签管理器',
+    defaultTitle:'ChronoTask — 规则',
     enable:'启用', disable:'禁用',
     confirmDisableTag:(n,tag)=>`确定要禁用带有标签 #${tag} 的 ${n} 条规则吗？`,
     servicesUnavailable:'ChronoTask 服务不可用。请重启 Home Assistant 并刷新页面。',
@@ -97,6 +101,7 @@ const CT_STRINGS={
     configureRulesEntity:'（配置 rules_entity）',
     entityNotFound:'未找到 rules_entity 实体。',
     noRulesForTag:'没有带此标签的规则。',
+    untagged:'无标签', selectedRules:'所选规则', noRules:'没有规则。', confirmDisableRules:(n)=>`停用 ${n} 条规则？`, tagsPick:'要显示的标签（留空 = 所有规则）', rulesPick:'要显示的单条规则', cardName:'ChronoTask 规则', cardDescription:'所有规则，或仅部分标签或规则：启用、停用和编辑',
     customSuffix:'（自定义）',
     upgradeForEditor:'请更新 Home Assistant 以使用高级编辑器。',
     title:'标题', rulesEntityPlanner:'规则实体（计划器）', tag:'标签',
@@ -123,19 +128,12 @@ class ChronoTaskTagManagerCard extends HTMLElement {
   static getConfigElement(){ return document.createElement('chronotask-tag-manager-editor'); }
   static getStubConfig(hass){
     let rules_entity;
-    let tag='';
     try{
       if(hass?.states){
         rules_entity = Object.keys(hass.states).find(eid=> eid.startsWith('sensor.') && hass.states[eid]?.attributes?.planner_id && Array.isArray(hass.states[eid]?.attributes?.rules));
-        if(rules_entity){
-          const rules = hass.states[rules_entity]?.attributes?.rules||[];
-          const tags=[];
-          for(const r of rules){ for(const t of _tagsToArray(r?.tags)) tags.push(t); }
-          tag = _uniqSorted(tags)[0] || '';
-        }
       }
     }catch(_){}
-    return { title:_ctT(hass,'defaultTitle'), ...(rules_entity?{rules_entity}:{}) , ...(tag?{tag}:{}) };
+    return { title:_ctT(hass,'defaultTitle'), ...(rules_entity?{rules_entity}:{}) };
   }
 
   constructor(){
@@ -148,9 +146,10 @@ class ChronoTaskTagManagerCard extends HTMLElement {
     const cfg={...(config||{})};
     if(cfg.entity && !cfg.rules_entity) cfg.rules_entity=cfg.entity;
     if(!cfg.rules_entity) throw new Error('chronotask-tag-manager: serve rules_entity');
-    if(!cfg.tag) throw new Error('chronotask-tag-manager: serve tag');
+    // Filtri facoltativi: tags (uno o più) e/o rules (id). Senza filtri: tutte
+    // le regole. "tag" (singolo) resta valido per le card create prima.
     this._config = Object.assign({ title:'' }, cfg);
-    this._config.tag = String(this._config.tag).trim().toLowerCase();
+    if(this._config.tag) this._config.tag = String(this._config.tag).trim().toLowerCase();
     if(!this.shadowRoot) this.attachShadow({mode:'open'});
     this._render();
   }
@@ -220,6 +219,10 @@ class ChronoTaskTagManagerCard extends HTMLElement {
         .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
         .tag{font-size:11px;opacity:.85;border:1px solid var(--divider-color);border-radius:999px;padding:1px 8px}
         .empty{opacity:.7;font-size:12px;padding:8px}
+        .group{display:flex;flex-direction:column;gap:6px}
+        .group + .group{margin-top:12px}
+        .ghdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+        .gcount{font-size:12px;opacity:.6;margin-left:6px}
         .warn{color:var(--error-color,#b00020); font-size:12px; opacity:.9; padding:6px 0;}
       </style>
       <ha-card>
@@ -294,27 +297,68 @@ class ChronoTaskTagManagerCard extends HTMLElement {
     return !!(svc && svc.update_rule && svc.enable_tag && svc.disable_tag);
   }
 
-  async _bulk(enable){
-    if(!this._hass) return;
+  // Tag da mostrare: "tags" (lista o testo con virgole) più il vecchio "tag".
+  _cfgTags(){
+    return [...new Set([..._tagsToArray(this._config.tags), ..._tagsToArray(this._config.tag)])];
+  }
+
+  _cfgRuleIds(){
+    const r=this._config.rules;
+    return (Array.isArray(r) ? r : (r ? [r] : [])).map(String);
+  }
+
+  // Gruppi da mostrare: uno per tag (una regola con più tag compare in ogni
+  // suo gruppo, così ogni gruppo è completo) più, se servono, "Senza tag"
+  // (vista di tutte le regole) o "Regole selezionate" (filtro per regole).
+  _groups(rulesAll){
+    const tags=this._cfgTags(); const ids=this._cfgRuleIds();
+    const groups=[];
+    const byTag=(t)=>rulesAll.filter(r=>_tagsToArray(r.tags).includes(t));
+    if(!tags.length && !ids.length){
+      for(const t of _uniqSorted(rulesAll.flatMap(r=>_tagsToArray(r.tags)))) groups.push({kind:'tag', tag:t, rules:byTag(t)});
+      const untagged=rulesAll.filter(r=>!_tagsToArray(r.tags).length);
+      if(untagged.length || !groups.length) groups.push({kind:'rules', label:this._t('untagged'), rules:untagged});
+    } else {
+      for(const t of tags) groups.push({kind:'tag', tag:t, rules:byTag(t)});
+      if(ids.length) groups.push({kind:'rules', label:this._t('selectedRules'), rules:rulesAll.filter(r=>ids.includes(String(r?.id??r?.uid)))});
+    }
+    for(const g of groups) g.rules=this._sortRules(g.rules);
+    return groups;
+  }
+
+  // Abilita/disabilita un gruppo: per un tag un'unica chiamata enable_tag /
+  // disable_tag; per gli altri gruppi una chiamata update_rule per regola.
+  async _bulkGroup(group, enable){
+    if(!this._hass || !group) return;
     if(!this._servicesAvailable()){
       this._showWarn(this._t('servicesUnavailable'));
       return;
     }
-    const tag=this._config.tag;
+    const active=group.rules.filter(r=>r?.enabled !== false).length;
     if(!enable){
-      const activeCount = this._rules().filter(r => _tagsToArray(r.tags).includes(tag) && r?.enabled !== false).length;
-      if(!activeCount) return;
-      if(!confirm(this._t('confirmDisableTag',activeCount,tag))) return;
+      if(!active) return;
+      const msg = group.kind==='tag' ? this._t('confirmDisableTag',active,group.tag) : this._t('confirmDisableRules',active);
+      if(!confirm(msg)) return;
     }
-    const pid=this._plannerId();
-    const service = enable ? 'enable_tag' : 'disable_tag';
-    const payload = pid ? { planner_id: pid, tag } : { tag };
     try{
-      await this._hass.callService('chronotask', service, payload);
+      if(group.kind==='tag'){
+        const pid=this._plannerId();
+        const service = enable ? 'enable_tag' : 'disable_tag';
+        await this._hass.callService('chronotask', service, pid ? { planner_id: pid, tag: group.tag } : { tag: group.tag });
+      } else {
+        for(const r of group.rules){
+          if((r?.enabled !== false) !== enable) await this._toggleRule(r, enable);
+        }
+      }
     }catch(err){
-      console.error('ChronoTask bulk tag error', err);
+      console.error('ChronoTask bulk error', err);
       this._showWarn(this._t('bulkError'));
     }
+  }
+
+  _bulk(enable){
+    const groups=this._groups(this._rules());
+    if(groups.length===1) this._bulkGroup(groups[0], enable);
   }
 
   async _toggleRule(rule, enabled){
@@ -354,23 +398,16 @@ class ChronoTaskTagManagerCard extends HTMLElement {
     const st=this._getState();
     if(!st){
       this._els.title.textContent = (this._config.title || this._t('defaultTitle')) + ' — ' + this._t('configureRulesEntity');
-      this._els.chip.textContent = `#${this._config.tag}`;
+      this._els.chip.style.display='none';
       this._els.list.innerHTML = '';
       const empty=document.createElement('div'); empty.className='empty'; empty.textContent=this._t('entityNotFound');
       this._els.list.appendChild(empty);
       return;
     }
 
-    const tag=this._config.tag;
-    this._els.title.textContent = this._config.title || `${this._t('tag')}: ${tag}`;
-    this._els.chip.textContent = `#${tag}`;
-
     if(this._servicesAvailable()) this._showWarn('');
 
     const rulesAll=this._rules();
-    let rules = rulesAll.filter(r=> _tagsToArray(r.tags).includes(tag));
-    rules = this._sortRules(rules);
-
     for(const r of rulesAll){
       const rid = r?.id || r?.uid;
       if(!rid) continue;
@@ -382,73 +419,101 @@ class ChronoTaskTagManagerCard extends HTMLElement {
       }
     }
 
+    const groups=this._groups(rulesAll);
+    const single = groups.length===1;
+    const g0 = groups[0];
+    // Un solo gruppo (es. le card con un tag): aspetto di sempre, con chip e
+    // pulsanti nell'intestazione. Più gruppi: intestazione per ogni gruppo.
+    this._els.title.textContent = this._config.title
+      || ((single && g0.kind==='tag' && this._cfgTags().length) ? `${this._t('tag')}: ${g0.tag}` : this._t('defaultTitle'));
+    this._els.chip.style.display = single ? '' : 'none';
+    this._els.chip.textContent = single ? (g0.kind==='tag' ? `#${g0.tag}` : g0.label) : '';
+    this._els.btn_enable.style.display = single ? '' : 'none';
+    this._els.btn_disable.style.display = single ? '' : 'none';
+
     const list=this._els.list;
     list.innerHTML='';
-
-    if(!rules.length){
-      const empty=document.createElement('div');
-      empty.className='empty';
-      empty.textContent=this._t('noRulesForTag');
-      list.appendChild(empty);
-      return;
-    }
-
-    for(const r of rules){
-      const row=document.createElement('div');
-      const rid = r?.id || r?.uid || '';
-      const key=String(rid);
-      const realEnabled = (r.enabled !== false);
-      const isEnabled = this._optimistic.has(key) ? this._optimistic.get(key) : realEnabled;
-
-      row.className='row clickable' + (isEnabled ? '' : ' disabled');
-      row.addEventListener('click', ()=> this._openEditor(r));
-
-      let sw;
-      if(customElements.get('ha-switch')){
-        sw=document.createElement('ha-switch');
-        sw.checked = !!isEnabled;
-      }else{
-        sw=document.createElement('input');
-        sw.type='checkbox';
-        sw.checked = !!isEnabled;
+    for(const g of groups){
+      const box=document.createElement('div'); box.className='group';
+      if(!single){
+        const hdr=document.createElement('div'); hdr.className='ghdr';
+        const left=document.createElement('div');
+        const chip=document.createElement('span'); chip.className='chip'; chip.textContent = g.kind==='tag' ? `#${g.tag}` : g.label;
+        const count=document.createElement('span'); count.className='gcount'; count.textContent=String(g.rules.length);
+        left.appendChild(chip); left.appendChild(count);
+        const btns=document.createElement('div'); btns.className='btns';
+        const en=document.createElement('button'); en.type='button'; en.className='chip-btn chip-enable'; en.textContent=this._t('enable');
+        const dis=document.createElement('button'); dis.type='button'; dis.className='chip-btn chip-disable'; dis.textContent=this._t('disable');
+        en.addEventListener('click',(e)=>{ e.preventDefault(); e.stopPropagation(); this._bulkGroup(g,true); });
+        dis.addEventListener('click',(e)=>{ e.preventDefault(); e.stopPropagation(); this._bulkGroup(g,false); });
+        btns.appendChild(en); btns.appendChild(dis);
+        hdr.appendChild(left); hdr.appendChild(btns);
+        box.appendChild(hdr);
       }
-
-      sw.addEventListener('click', (ev)=>{ ev.stopPropagation(); });
-      sw.addEventListener('change', (ev)=>{
-        ev.stopPropagation();
-        const next = (sw.checked !== undefined) ? sw.checked : (!!ev?.target?.checked);
-        this._toggleRule(r, next);
-      });
-
-      const main=document.createElement('div');
-      main.className='main';
-      const name=document.createElement('div');
-      name.className='name';
-      name.textContent = (r.title || r.service || 'Action');
-      const meta=document.createElement('div');
-      meta.className='meta';
-      const extraSlots = Array.isArray(r.slots) ? r.slots.length - 1 : 0;
-      const timeSummary = `${_fmtDay(r.day,this._hass)} ${String(r.start||'').slice(0,5)}${r.end?(' → '+String(r.end).slice(0,5)):''}`
-        + (extraSlots > 0 ? ` +${extraSlots}` : '');
-      meta.textContent = `${timeSummary} • ${r.service||''}`;
-
-      const tagsWrap=document.createElement('div');
-      tagsWrap.className='tags';
-      const tags=_tagsToArray(r.tags);
-      for(const t of tags){
-        const el=document.createElement('span'); el.className='tag'; el.textContent = t;
-        tagsWrap.appendChild(el);
+      if(!g.rules.length){
+        const empty=document.createElement('div'); empty.className='empty';
+        empty.textContent = g.kind==='tag' ? this._t('noRulesForTag') : this._t('noRules');
+        box.appendChild(empty);
       }
-
-      main.appendChild(name);
-      main.appendChild(meta);
-      if(tags.length) main.appendChild(tagsWrap);
-
-      row.appendChild(sw);
-      row.appendChild(main);
-      list.appendChild(row);
+      for(const r of g.rules) box.appendChild(this._buildRow(r));
+      list.appendChild(box);
     }
   }
+
+  _buildRow(r){
+    const row=document.createElement('div');
+    const rid = r?.id || r?.uid || '';
+    const key=String(rid);
+    const realEnabled = (r.enabled !== false);
+    const isEnabled = this._optimistic.has(key) ? this._optimistic.get(key) : realEnabled;
+
+    row.className='row clickable' + (isEnabled ? '' : ' disabled');
+    row.addEventListener('click', ()=> this._openEditor(r));
+
+    let sw;
+    if(customElements.get('ha-switch')){
+      sw=document.createElement('ha-switch');
+      sw.checked = !!isEnabled;
+    }else{
+      sw=document.createElement('input');
+      sw.type='checkbox';
+      sw.checked = !!isEnabled;
+    }
+    sw.addEventListener('click', (ev)=>{ ev.stopPropagation(); });
+    sw.addEventListener('change', (ev)=>{
+      ev.stopPropagation();
+      const next = (sw.checked !== undefined) ? sw.checked : (!!ev?.target?.checked);
+      this._toggleRule(r, next);
+    });
+
+    const main=document.createElement('div');
+    main.className='main';
+    const name=document.createElement('div');
+    name.className='name';
+    name.textContent = (r.title || r.service || 'Action');
+    const meta=document.createElement('div');
+    meta.className='meta';
+    const extraSlots = Array.isArray(r.slots) ? r.slots.length - 1 : 0;
+    const timeSummary = `${_fmtDay(r.day,this._hass)} ${String(r.start||'').slice(0,5)}${r.end?(' → '+String(r.end).slice(0,5)):''}`
+      + (extraSlots > 0 ? ` +${extraSlots}` : '');
+    meta.textContent = `${timeSummary} • ${r.service||''}`;
+
+    const tagsWrap=document.createElement('div');
+    tagsWrap.className='tags';
+    const tags=_tagsToArray(r.tags);
+    for(const t of tags){
+      const el=document.createElement('span'); el.className='tag'; el.textContent = t;
+      tagsWrap.appendChild(el);
+    }
+    main.appendChild(name);
+    main.appendChild(meta);
+    if(tags.length) main.appendChild(tagsWrap);
+
+    row.appendChild(sw);
+    row.appendChild(main);
+    return row;
+  }
+
 }
 
 class ChronoTaskTagManagerEditor extends HTMLElement {
@@ -515,6 +580,9 @@ class ChronoTaskTagManagerEditor extends HTMLElement {
       ev.stopPropagation();
       const detail=ev.detail.value||{};
       this._config = Object.assign({}, this._config, detail);
+      // Il vecchio "tag" singolo è ora dentro "tags": niente doppioni
+      delete this._config.tag;
+      for(const k of ['tags','rules']) if(Array.isArray(this._config[k]) && !this._config[k].length) delete this._config[k];
       this._emitConfigChanged(true);
       if(detail.rules_entity !== undefined) this._refreshTagSchema();
     });
@@ -545,23 +613,32 @@ class ChronoTaskTagManagerEditor extends HTMLElement {
     return _uniqSorted(tags);
   }
 
+  _collectRules(){
+    if(!this._hass) return [];
+    const eid = this._config.rules_entity || this._config.entity;
+    const rules = eid ? this._hass.states?.[eid]?.attributes?.rules : null;
+    return Array.isArray(rules) ? rules : [];
+  }
+
   _refreshTagSchema(){
     if(!this._form) return;
-    const tags = this._collectTags();
-    const options = tags.map(t=>({ value:t, label:t }));
     const curData = Object.assign({}, this._form.data||{}, this._config||{});
-    const curTag = String(curData.tag||'').trim().toLowerCase();
-    let tagOptions = options;
-    if(curTag && !tags.includes(curTag)){
-      tagOptions = [...options, {value:curTag, label: curTag + this._t('customSuffix')}];
-    }
-    const tagSchema = {
-      name:'tag',
-      selector:{ select:{ mode:'dropdown', options: tagOptions } },
-      label:this._t('tag'),
-      optional:false,
-    };
-    this._form.schema = [...this._baseSchema, tagSchema];
+    // Card create prima: il tag singolo compare già selezionato in "tags"
+    const curTags = [...new Set([..._tagsToArray(curData.tags), ..._tagsToArray(curData.tag)])];
+    delete curData.tag;
+    if(curTags.length) curData.tags = curTags;
+    const tags = this._collectTags();
+    const tagOptions = tags.map(t=>({ value:t, label:t }));
+    for(const t of curTags) if(!tags.includes(t)) tagOptions.push({ value:t, label: t + this._t('customSuffix') });
+    const ruleOptions = this._collectRules()
+      .filter(r=>r?.id ?? r?.uid)
+      .map(r=>({ value:String(r.id ?? r.uid), label:String(r.title || r.service || r.id) }))
+      .sort((a,b)=>a.label.localeCompare(b.label));
+    this._form.schema = [
+      ...this._baseSchema,
+      { name:'tags', selector:{ select:{ multiple:true, mode:'dropdown', custom_value:true, options: tagOptions } }, label:this._t('tagsPick'), optional:true },
+      { name:'rules', selector:{ select:{ multiple:true, mode:'dropdown', options: ruleOptions } }, label:this._t('rulesPick'), optional:true },
+    ];
     this._form.data = curData;
   }
 }
@@ -575,8 +652,8 @@ try{
   if(!already){
     window.customCards.push({
       type:'chronotask-tag-manager',
-      name:'ChronoTask Tag Manager',
-      description:'Manage rules by tag (enable/disable)',
+      name:_ctT(null,'cardName'),
+      description:_ctT(null,'cardDescription'),
       preview:true,
       documentationURL:'https://github.com/andker87/Home-Assistant-ChronoTask'
     });
