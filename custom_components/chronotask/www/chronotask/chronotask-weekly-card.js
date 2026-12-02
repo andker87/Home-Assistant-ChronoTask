@@ -1678,6 +1678,10 @@ if (prefill && !existing) {
         selectEl.dataset.all = (v===ACT_MORE) ? '1' : '';
         _populateServiceSelect(selectEl,_getDomain(eid),'');
         _renderServiceFields(fields,'',eid,{});
+        // Scegliere una voce chiude il menu: lo si riapre subito con il nuovo
+        // elenco. Dove il browser non lo consente resta selezionato, pronto.
+        try{ selectEl.focus(); }catch(_){ }
+        try{ if(typeof selectEl.showPicker==='function') selectEl.showPicker(); }catch(_){ }
         return;
       }
       _renderServiceFields(fields,v,eid,{});

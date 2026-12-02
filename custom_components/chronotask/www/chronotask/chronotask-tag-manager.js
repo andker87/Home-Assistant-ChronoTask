@@ -150,13 +150,25 @@ class ChronoTaskTagManagerCard extends HTMLElement {
     // le regole. "tag" (singolo) resta valido per le card create prima.
     this._config = Object.assign({ title:'' }, cfg);
     if(this._config.tag) this._config.tag = String(this._config.tag).trim().toLowerCase();
+    this._lastRulesState = undefined;   // config nuova: il prossimo hass ridisegna
     if(!this.shadowRoot) this.attachShadow({mode:'open'});
     this._render();
   }
 
   set hass(hass){
+    const prev=this._hass;
     this._hass=hass;
     if(this._editor) this._editor.hass=hass;
+    // HA passa un hass nuovo a ogni cambio di stato di qualunque entità:
+    // ridisegnare l'elenco ogni volta sostituirebbe le righe anche mentre le
+    // si tocca, e il tocco andrebbe perso. Si ridisegna solo se cambia il
+    // sensore delle regole, la lingua o la disponibilità dei servizi.
+    const eid=this._config?.rules_entity;
+    const st=eid ? hass?.states?.[eid] : undefined;
+    const servicesOk=!!hass?.services?.chronotask;
+    if(prev && st===this._lastRulesState && servicesOk===this._lastServicesOk && _ctLang(prev)===_ctLang(hass)) return;
+    this._lastRulesState=st;
+    this._lastServicesOk=servicesOk;
     this._scheduleUpdate();
   }
 
@@ -468,7 +480,9 @@ class ChronoTaskTagManagerCard extends HTMLElement {
     const isEnabled = this._optimistic.has(key) ? this._optimistic.get(key) : realEnabled;
 
     row.className='row clickable' + (isEnabled ? '' : ' disabled');
-    row.addEventListener('click', ()=> this._openEditor(r));
+    // Il dialog si apre al frame successivo, a tocco concluso (come nella card
+    // settimanale): aperto durante il clic, verrebbe chiuso dal clic stesso.
+    row.addEventListener('click', ()=> requestAnimationFrame(()=> this._openEditor(r)));
 
     let sw;
     if(customElements.get('ha-switch')){
